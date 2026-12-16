@@ -5,6 +5,12 @@ interface Params {
   params: Promise<{ slug: string }>;
 }
 
+export function generateStaticParams() {
+  return newsItems.map((item) => ({
+    slug: item.href.split("/").filter(Boolean).pop() as string,
+  }));
+}
+
 export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const article = newsItems.find((item) => item.href.endsWith(slug));
@@ -17,11 +23,7 @@ export async function generateMetadata({ params }: Params) {
     description: article.description,
   };
 }
-import { news } from "@/data/news"; // use YOUR real import and variable name
 
-export function generateStaticParams() {
-  return news.map((item) => ({ slug: item.slug }));
-}
 export default async function NewsArticlePage({ params }: Params) {
   const { slug } = await params;
   const article = newsItems.find((item) => item.href.endsWith(slug));
