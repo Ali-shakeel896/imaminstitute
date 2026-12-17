@@ -1,5 +1,3 @@
-"use client";
-
 import { Award, Building2, Briefcase, Coins, FlaskConical, GraduationCap, Hospital, Medal, Monitor, TrendingUp, Users } from "lucide-react";
 import { StaggerGrid, StaggerItem } from "@/components/motion/StaggerGrid";
 import { whyUs, whyUsClosing } from "@/lib/data";

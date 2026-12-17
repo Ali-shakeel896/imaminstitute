@@ -1,5 +1,3 @@
-"use client";
-
 import { MapPin } from "lucide-react";
 import { StaggerGrid, StaggerItem } from "@/components/motion/StaggerGrid";
 import { hospitals } from "@/lib/data";

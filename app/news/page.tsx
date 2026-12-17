@@ -61,10 +61,10 @@ export default function NewsPage() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
-          {announcements.map((item) => (
+          {announcements.map((item, index) => (
             <article key={item.image} className="rounded-[1.75rem] border border-border bg-navy-light p-6 transition hover:border-crimson/30 hover:shadow-lg">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-white">
-                <Image src={item.image} alt={item.title} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                <Image src={item.image} alt={item.title} fill priority={index === 0} sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
               </div>
               <div className="mt-6 flex items-center justify-between gap-3 text-sm text-ink-muted">
                 <span>{item.date}</span>

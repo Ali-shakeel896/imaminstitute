@@ -69,7 +69,7 @@ export default function FacultyPageClient() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {filtered.map((member) => (
+            {filtered.map((member, index) => (
               <motion.div
                 key={member.id}
                 whileHover={{ y: -4 }}
@@ -78,7 +78,7 @@ export default function FacultyPageClient() {
                 className="bg-white rounded-2xl overflow-hidden shadow-sm border border-border cursor-pointer hover:shadow-md transition-shadow"
               >
                 <div className="relative h-64 bg-navy-light">
-                  <Image src={member.photo} alt={member.name} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 33vw" />
+                  <Image src={member.photo} alt={member.name} fill priority={index === 0} className="object-cover object-top" sizes="(max-width: 768px) 100vw, 33vw" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
                 </div>
 
@@ -100,7 +100,7 @@ export default function FacultyPageClient() {
             <motion.div className="fixed inset-0 bg-black/50 z-40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelected(null)} />
             <motion.div className="fixed inset-y-0 right-0 w-full max-w-lg bg-white z-50 overflow-y-auto shadow-2xl" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 300, damping: 35 }}>
               <div className="relative h-72 bg-navy-deep">
-                <Image src={selected.photo} alt={selected.name} fill className="object-cover object-top opacity-60" />
+                <Image src={selected.photo} alt={selected.name} fill sizes="(max-width: 640px) 100vw, 512px" className="object-cover object-top opacity-60" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent" />
                 <button onClick={() => setSelected(null)} className="absolute top-4 right-4 w-9 h-9 bg-white/15 rounded-full flex items-center justify-center text-white hover:bg-white/25 transition-colors text-xl">×</button>
                 <div className="absolute bottom-6 left-6">

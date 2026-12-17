@@ -24,6 +24,7 @@ export default function ScholarshipsPage() {
                   src={src}
                   alt={`Imam Institute scholarship image ${index + 1}`}
                   fill
+                  priority={index === 0}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />

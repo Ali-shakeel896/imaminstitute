@@ -11,7 +11,7 @@ export default function WelcomeVideo() {
             <p className="mt-5 max-w-md text-base leading-8 text-ink-muted">Take a closer look at our campus, learning environment, and the community preparing tomorrow&apos;s healthcare professionals.</p>
           </div>
           <div className="overflow-hidden rounded-[1.75rem] bg-navy shadow-[0_24px_60px_rgba(15,36,86,0.16)]">
-            <video className="aspect-video w-full object-cover" controls playsInline preload="metadata" aria-label="Life at Imam Institute video">
+            <video className="aspect-video w-full object-cover" controls playsInline preload="none" aria-label="Life at Imam Institute video">
           <source src="/videos/imam-video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>

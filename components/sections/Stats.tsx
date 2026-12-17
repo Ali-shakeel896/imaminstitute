@@ -1,5 +1,3 @@
-"use client";
-
 import { AnimatedStat } from "@/components/ui/animated-stat";
 
 export default function Stats() {

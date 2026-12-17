@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const galleryImages = Array.from({ length: 35 }, (_, index) => `/images/gallery/gallery-${index + 1}.jpg`);
+const galleryImages = Array.from({ length: 43 }, (_, index) => `/images/gallery/gallery-${index + 1}.jpg`);
 const announcements = Array.from({ length: 6 }, (_, index) => `/images/announcements/announcement-${index + 1}.jpg`);
 
 export default function GalleryExperience({ mode = "all" }: { mode?: "all" | "carousel" | "media" }) {
@@ -32,7 +32,7 @@ export default function GalleryExperience({ mode = "all" }: { mode?: "all" | "ca
             <h2 id="gallery-video-heading" className="mt-3 text-4xl font-semibold text-display">Watch our 2nd Nursing Seminar in motion</h2>
             <p className="mt-4 max-w-md text-base leading-8 text-white/70">Take a look at the learning, collaboration, and community that made this seminar special.</p>
           </div>
-          <video className="aspect-video w-full rounded-[1.25rem] bg-black object-cover" controls playsInline preload="metadata" aria-label="Imam Institute event video">
+          <video className="aspect-video w-full rounded-[1.25rem] bg-black object-cover" controls playsInline preload="none" aria-label="Imam Institute event video">
             <source src="/videos/Event.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>

@@ -1,6 +1,18 @@
 import { notFound } from "next/navigation";
 import { newsItems } from "@/lib/data";
 
+
+interface Params {
+  params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return newsItems.map((item) => ({
+    slug: item.href.split("/").filter(Boolean).pop() as string,
+  }));
+}
+
+export const dynamicParams = false;
 interface Params {
   params: Promise<{ slug: string }>;
 }

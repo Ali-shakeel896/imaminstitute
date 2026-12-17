@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { programs, upcomingPrograms } from "@/lib/data";
 import FadeUp from "@/components/motion/FadeUp";

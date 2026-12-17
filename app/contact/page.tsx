@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { MapPin, Phone, AtSign } from "lucide-react";
 import { institute } from "@/lib/data";
 

@@ -1,7 +1,9 @@
 import Image from "next/image";
-import GalleryExperience from "@/components/gallery/GalleryExperience";
+import dynamic from "next/dynamic";
 
-const galleryImages = Array.from({ length: 35 }, (_, index) => `/images/gallery/gallery-${index + 1}.jpg`);
+const GalleryExperience = dynamic(() => import("@/components/gallery/GalleryExperience"));
+
+const galleryImages = Array.from({ length: 43 }, (_, index) => `/images/gallery/gallery-${index + 1}.jpg`);
 
 export const metadata = {
   title: "Gallery | Imam Institute",
@@ -25,6 +27,7 @@ export default function GalleryPage() {
                 src={src}
                 alt={`Imam Institute campus gallery image ${index + 1}`}
                 fill
+                priority={index === 0}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover transition duration-500 hover:scale-[1.03]"
               />
